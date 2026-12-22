@@ -33,12 +33,12 @@
     border-radius: 22px;
     box-shadow: 0 16px 40px rgba(0,0,0,0.4);
   }
-  .logo {
+  .logo-box {
     width: 88px; height: 88px; border-radius: 22px;
     margin: 0 auto 14px;
+    background: linear-gradient(135deg, #062822 0%, #0D3B32 100%);
+    border: 2px solid rgba(16,185,129,0.55);
     display: flex; align-items: center; justify-content: center;
-    background: #0B0F19;
-    border: 2px solid rgba(16,185,129,0.5);
     box-shadow: 0 8px 24px rgba(16,185,129,0.28);
   }
   .badge {
@@ -55,9 +55,10 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 13px 22px; border-radius: 12px; font-size: 15px; font-weight: 700;
-    text-decoration: none; min-width: 210px;
+    text-decoration: none; min-width: 205px;
   }
   .btn-dl { background: var(--emerald); color: var(--emerald-dark); }
+  .btn-guide { background: #1E293B; color: #34D399; border: 1px solid rgba(16,185,129,0.45); }
   .btn-wa { background: var(--wa); color: #FFFFFF; }
   .note { font-size: 12px; color: #64748B; margin-top: 12px; }
   h2 { font-size: 19px; margin: 28px 0 12px; color: var(--text); }
@@ -77,14 +78,36 @@
   .plan-name { font-size: 17px; font-weight: 800; color: var(--text); }
   .plan-sub { font-size: 12px; color: var(--muted); margin: 4px 0 10px; }
   .plan-tag { font-size: 12px; color: #34D399; font-weight: 700; }
-  .steps { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
-  .step { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; font-size: 14px; color: #E2E8F0; }
+  .steps { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+  .step { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; font-size: 13px; color: #CBD5E1; }
   .step:last-child { margin-bottom: 0; }
   .num {
     flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
     background: var(--emerald); color: var(--emerald-dark);
     font-weight: 800; font-size: 13px;
     display: flex; align-items: center; justify-content: center;
+  }
+  .guide-box {
+    background: var(--surface);
+    border: 1px solid rgba(16,185,129,0.55);
+    border-radius: 20px;
+    padding: 22px 16px;
+    text-align: center;
+  }
+  .guide-video {
+    width: 100%; max-width: 340px;
+    border-radius: 18px;
+    border: 2px solid var(--emerald);
+    background: #000;
+    display: block;
+    margin: 0 auto 24px;
+  }
+  .guide-img {
+    width: 100%; max-width: 440px;
+    border-radius: 16px;
+    border: 1px solid #334155;
+    display: block;
+    margin: 0 auto;
   }
   footer { text-align: center; font-size: 12px; color: #64748B; margin-top: 32px; }
   footer a { color: #34D399; text-decoration: none; }
@@ -93,17 +116,17 @@
 <body>
 <div class="wrap">
   <section class="hero">
-    <div class="logo">
-      <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="32" cy="32" r="24" stroke="#10B981" stroke-width="3.5" stroke-dasharray="36 10"/>
-        <path d="M22 18L48 32L22 46V18Z" stroke="#34D399" stroke-width="4" stroke-linejoin="round" fill="none"/>
-        <path d="M35 16L25 34H33L29 48L41 28H33L35 16Z" fill="#10B981"/>
+    <div class="logo-box">
+      <svg width="50" height="50" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 12L48 32L18 52V12Z" stroke="#10B981" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M35 20L27 33H35L29 46" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
     <span class="badge">v1.0.20 • Android 11+ Recommended</span>
     <h1>TapFlow Auto</h1>
     <p class="subtitle">Clean zero-dot automation for TikTok &amp; TikTok Lite with exact Follow/Unfollow detection, live floating counter, Profile Shield, and smart auto-scroll.</p>
     <div class="cta-row">
+      <a class="btn btn-guide" href="#how-to-use">How to Use (Video) ↓</a>
       <a class="btn btn-dl" href="#download-section">See Features &amp; Download ↓</a>
     </div>
     <p class="note">Single-device license activation required after install. Support: +92 307 7887813</p>
@@ -125,7 +148,7 @@
     </div>
     <div class="card">
       <h3>Emergency Stop &amp; Safety</h3>
-      <p>Instant Volume Down ×2 stop, Profile Shield auto-back, and adjustable 0.1s–5.0s speed.</p>
+      <p>Instant Volume Down ×2 stop, Profile Shield auto-back, and smart random delay.</p>
     </div>
   </div>
 
@@ -158,6 +181,17 @@
     <div class="step"><div class="num">1</div><div>Download and install <b>TapFlow Auto APK</b> on your Android phone (allow <i>Install from unknown sources</i> if prompted).</div></div>
     <div class="step"><div class="num">2</div><div>Open the app, copy your unique <b>Device ID</b>, and tap <b>Get Key on WhatsApp</b> to request your plan.</div></div>
     <div class="step"><div class="num">3</div><div>Enter your Unlock Key, turn <b>Accessibility Service ON</b>, set your target count, and start safely.</div></div>
+  </div>
+
+  <h2 id="how-to-use">How to Use (Video &amp; Activation Guide)</h2>
+  <div class="guide-box">
+    <p class="subtitle" style="margin-top:0;margin-bottom:16px;">Watch this complete setup video: Download, Play Protect fix, WhatsApp key activation, Accessibility ON, and Auto Follow/Unfollow start.</p>
+    <video class="guide-video" controls playsinline preload="metadata">
+      <source src="./setup-guide.mp4" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
+    <h3 style="font-size:17px;color:#34D399;margin-bottom:12px;">Where to Copy Device ID &amp; Enter Key</h3>
+    <img class="guide-img" src="./activation-guide.png" alt="TapFlow Auto Activation Required Guide">
   </div>
 
   <section id="download-section" class="hero" style="margin-top: 28px; border-color: #10B981;">
