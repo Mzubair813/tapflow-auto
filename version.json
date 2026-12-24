@@ -1,6 +1,6 @@
 {
-  "versionCode": 27,
-  "versionName": "1.0.27",
+  "versionCode": 28,
+  "versionName": "1.0.28",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "Ultra-fast clicking (down to 40ms) with Slow / Normal / Fast / Ultra presets, faster scroll & unfollow confirm, strict Following/Friends filter, and Auto Upload Queue."
+  "notes": "Added 1-tap 'Fix Restricted setting' button inside Setup Needed card to open App Info directly on Android 13+."
 }
