@@ -1,6 +1,6 @@
 {
-  "versionCode": 25,
-  "versionName": "1.0.25",
+  "versionCode": 27,
+  "versionName": "1.0.27",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "3-tab redesign (Home, Profile, Settings), Auto Like, Video/Photo Upload queue, Following/Friends/Both Unfollow filter, and Offline Smart Key."
+  "notes": "Ultra-fast clicking (down to 40ms) with Slow / Normal / Fast / Ultra presets, faster scroll & unfollow confirm, strict Following/Friends filter, and Auto Upload Queue."
 }
