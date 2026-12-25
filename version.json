@@ -1,6 +1,6 @@
 {
-  "versionCode": 30,
+  "versionCode": 35,
   "versionName": "1.0",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "Clean TapFlow Auto release with full Auto Upload (Video chooser auto-skip, Title/Hashtags & AI-generated content label), 3-step Smart Key activation, and 1-tap App Info helper."
+  "notes": "Clean TapFlow Auto release with full multi-video Auto Upload Queue (Video chooser auto-skip, Title/Hashtags, AI-generated content label, continuous queue), 3-step Smart Key activation, and 1-tap App Info helper."
 }
