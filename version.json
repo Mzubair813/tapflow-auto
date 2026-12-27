@@ -1,6 +1,6 @@
 {
-  "versionCode": 46,
+  "versionCode": 47,
   "versionName": "1.0",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "Clean TapFlow Auto release with live Cloud Restore by Phone Number (unlimited same-hardware resets + 1 active device lock), mandatory Name/Phone/Hardware ID key requests, slow-internet auto-wait, and Unlimited daily cap."
+  "notes": "TapFlow Auto update ensuring Step 2 Name and Phone Number always register to Cloud Restore sheet upon Smart Key activation with live confirmation toast."
 }
