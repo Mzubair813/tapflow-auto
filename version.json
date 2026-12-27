@@ -1,6 +1,6 @@
 {
-  "versionCode": 47,
+  "versionCode": 50,
   "versionName": "1.0",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "TapFlow Auto update ensuring Step 2 Name and Phone Number always register to Cloud Restore sheet upon Smart Key activation with live confirmation toast."
+  "notes": "Phone-bound Cloud Restore, automatic optional update popup, Follow Cancel-popup auto-dismiss, Unlimited targets, and Slow-Net Auto-Wait."
 }
