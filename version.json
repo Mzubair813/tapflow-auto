@@ -1,6 +1,6 @@
 {
-  "versionCode": 55,
-  "versionName": "1.4",
+  "versionCode": 56,
+  "versionName": "1.5",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "TapFlow Auto 1.4: Fixed Like-by-Profile search loop so after opening video #1 it immediately starts double-tap liking and swiping instead of re-searching."
+  "notes": "TapFlow Auto 1.5: Fixed BadTokenException floating panel crash on Android devices by automatically falling back across overlay types and prompting Display Over Other Apps permission when needed."
 }
