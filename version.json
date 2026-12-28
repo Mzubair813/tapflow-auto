@@ -1,6 +1,6 @@
 {
-  "versionCode": 52,
-  "versionName": "1.1",
+  "versionCode": 53,
+  "versionName": "1.2",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "TapFlow Auto 1.1: Fixed Like-by-Profile so the entered @username opens directly inside TikTok / TikTok Lite instead of your own profile."
+  "notes": "TapFlow Auto 1.2: Automatic in-app Search fallback for Like-by-Profile so the entered @username is always found, opened, and liked cleanly."
 }
