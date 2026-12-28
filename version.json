@@ -1,6 +1,6 @@
 {
-  "versionCode": 53,
-  "versionName": "1.2",
+  "versionCode": 54,
+  "versionName": "1.3",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "TapFlow Auto 1.2: Automatic in-app Search fallback for Like-by-Profile so the entered @username is always found, opened, and liked cleanly."
+  "notes": "TapFlow Auto 1.3: Fixed Like-by-Profile search submit so it taps the red Search button, opens Users tab, selects the exact profile, and starts liking from video #1."
 }
