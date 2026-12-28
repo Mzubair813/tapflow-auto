@@ -1,6 +1,6 @@
 {
-  "versionCode": 54,
-  "versionName": "1.3",
+  "versionCode": 55,
+  "versionName": "1.4",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "TapFlow Auto 1.3: Fixed Like-by-Profile search submit so it taps the red Search button, opens Users tab, selects the exact profile, and starts liking from video #1."
+  "notes": "TapFlow Auto 1.4: Fixed Like-by-Profile search loop so after opening video #1 it immediately starts double-tap liking and swiping instead of re-searching."
 }
