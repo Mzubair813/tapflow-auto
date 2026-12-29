@@ -4,23 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>TapFlow Auto — Official Download</title>
+<meta name="description" content="Download TapFlow Auto 1.7 for Android 7 to 15. TikTok and TikTok Lite automation with Cloud Restore.">
 <style>
 :root{--bg:#0B0F19;--sf:#131A2B;--bd:#1E293B;--tx:#F8FAFC;--mt:#94A3B8;--em:#10B981;--ed:#052E16;--wa:#16A34A;--am:#FBBF24;--cy:#38BDF8}
 html{scroll-behavior:smooth}*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top,#112438 0%,var(--bg) 52%);color:var(--tx);line-height:1.5;padding:20px 16px 48px}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top,#112438 0%,var(--bg) 52%);color:var(--tx);line-height:1.55;padding:16px 16px 48px}
 .wrap{max-width:780px;margin:0 auto}
+.topnav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:rgba(19,26,43,.92);border:1px solid var(--bd);border-radius:16px;padding:10px 14px;margin-bottom:16px}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--tx);text-decoration:none;font-weight:800;font-size:15px}
+.brand svg{width:22px;height:22px}
+.navlinks{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.navlinks a{color:var(--mt);text-decoration:none;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:10px;transition:.15s}
+.navlinks a:hover{color:#fff;background:#1E293B}
+.navlinks a.active{color:#34D399;background:#0C241E;border:1px solid rgba(16,185,129,.35)}
 .hero{text-align:center;padding:28px 18px 24px;background:var(--sf);border:1px solid var(--bd);border-radius:22px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
 .logo{width:84px;height:84px;border-radius:20px;margin:0 auto 14px;background:linear-gradient(135deg,#062822,#0D3B32);border:2px solid rgba(16,185,129,.55);display:flex;align-items:center;justify-content:center}
 .badge{display:inline-block;font-size:12px;font-weight:700;color:#34D399;background:#0C241E;border:1px solid rgba(16,185,129,.4);padding:5px 12px;border-radius:999px;margin-bottom:12px}
-h1{font-size:28px;font-weight:800}h2{font-size:19px;margin:26px 0 12px}
+h1{font-size:28px;font-weight:800}h2{font-size:19px;margin:24px 0 10px}h3{font-size:15px;color:#34D399;margin-bottom:6px}
 .sub{color:var(--mt);font-size:14px;max-width:560px;margin:8px auto 20px}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;min-width:205px}
 .dl{background:var(--em);color:var(--ed)}.gd{background:#1E293B;color:#34D399;border:1px solid rgba(16,185,129,.45)}.wa{background:var(--wa);color:#fff}
 .note{font-size:12px;color:#64748B;margin-top:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px}
-.card h3{font-size:15px;color:#34D399;margin-bottom:6px}.card p{font-size:13px;color:var(--mt)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.card p,.card li{font-size:13.5px;color:#CBD5E1;margin-bottom:6px}
+.card ul,.card ol{padding-left:18px;margin-top:6px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .plan{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px 12px;text-align:center}
 .plan.pop{border-color:var(--em);background:#0E1F20}
@@ -35,8 +44,13 @@ h1{font-size:28px;font-weight:800}h2{font-size:19px;margin:26px 0 12px}
 .restore-box{background:#18160C;border:1px solid rgba(251,191,36,.45);border-radius:16px;padding:16px;margin-top:14px}
 .restore-box h3{font-size:15px;color:#FBBF24;margin-bottom:6px}
 .restore-box p{font-size:13px;color:#E2E8F0}
-footer{text-align:center;font-size:12px;color:#64748B;margin-top:30px}footer a{color:#34D399;text-decoration:none}
-
+.rel-tag{display:inline-block;font-size:11px;font-weight:800;color:#052E16;background:#10B981;padding:2px 9px;border-radius:999px;margin-right:8px}
+.rel-date{font-size:12px;color:#64748B}
+.page-head{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:22px 18px;margin-bottom:16px;text-align:center}
+.page-head p{color:var(--mt);font-size:14px;max-width:580px;margin:8px auto 0}
+footer{text-align:center;font-size:12px;color:#64748B;margin-top:30px;padding-top:18px;border-top:1px solid var(--bd)}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:10px}
+footer a{color:#34D399;text-decoration:none}footer a:hover{text-decoration:underline}
 .upd-banner{display:none;background:linear-gradient(135deg,#072A24 0%,#0E1F33 100%);border:1.5px solid #10B981;border-radius:18px;padding:14px 16px;margin-bottom:16px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 10px 28px rgba(16,185,129,.18)}
 .upd-banner.show{display:flex}
 .upd-left{flex:1;min-width:210px}
@@ -48,39 +62,43 @@ footer{text-align:center;font-size:12px;color:#64748B;margin-top:30px}footer a{c
 </head>
 <body>
 <div class="wrap">
+<nav class="topnav" aria-label="Main navigation">
+<a class="brand" href="./index.html"><svg width="48" height="48" viewBox="0 0 64 64" fill="none"><path d="M18 12L48 32L18 52V12Z" stroke="#10B981" stroke-width="4" stroke-linejoin="round"/><path d="M35 20L27 33H35L29 46" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TapFlow Auto</span></a>
+<div class="navlinks"><a href="./index.html" class="active">Download</a><a href="./guide.html">Setup Guide</a><a href="./updates.html">Updates</a><a href="./about.html">About</a><a href="./contact.html">Contact</a></div>
+</nav>
 <div id="updateBanner" class="upd-banner">
 <div class="upd-left">
-<span class="upd-pill">● NEW UPDATE AVAILABLE</span>
+<span class="upd-pill">&#9679; NEW UPDATE AVAILABLE</span>
 <div class="upd-title">Latest TapFlow Auto Ready</div>
 <div id="updateNotes" class="upd-notes">Fresh improvements and fixes are live.</div>
 </div>
-<a id="updateBtn" class="upd-btn" href="./TapFlowAuto.apk" download="TapFlowAuto.apk">Update Now ↓</a>
+<a id="updateBtn" class="upd-btn" href="./TapFlowAuto.apk" download="TapFlowAuto.apk">Update Now &darr;</a>
 </div>
 <section class="hero">
 <div class="logo"><svg width="48" height="48" viewBox="0 0 64 64" fill="none"><path d="M18 12L48 32L18 52V12Z" stroke="#10B981" stroke-width="4" stroke-linejoin="round"/><path d="M35 20L27 33H35L29 46" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<span class="badge">Official App • Android 11+ Recommended</span>
+<span class="badge">Official App &bull; Version 1.7 &bull; Android 7+ Supported</span>
 <h1>TapFlow Auto</h1>
 <p class="sub">High-speed automation for TikTok &amp; TikTok Lite (Light &amp; Dark Mode): Follow, Unfollow, Auto Like, Multi-Video Upload Queue, Unlimited Daily Targets, Slow-Internet Auto-Wait, and Cloud Restore after mobile reset.</p>
-<div class="row"><a class="btn gd" href="#how-to-use">Usage &amp; Activation Guide ↓</a><a class="btn dl" href="#download-section">Download APK ↓</a></div>
-<p class="note">Single-device license with same-hardware reset restore. Support: +92 307 7887813</p>
+<div class="row"><a class="btn gd" href="#how-to-use">Usage &amp; Activation Guide &darr;</a><a class="btn dl" href="#download-section">Download APK &darr;</a></div>
+<p class="note">Works on Android 7, 8, 9, 10, 11, 12, 13, 14 &amp; 15 &bull; Support: +92 307 7887813</p>
 </section>
 
 <h2>Key Features</h2>
 <div class="grid">
-<div class="card"><h3>Unlimited Targets &amp; Keypad</h3><p>No 1,000 limit — tap the counter to type any target up to 100,000 (with smart rest pauses).</p></div>
+<div class="card"><h3>Android 7+ Full Support</h3><p>Runs smoothly on Android 7 through Android 15, including TikTok Lite Follow &amp; Unfollow fallback on Android 7&ndash;10.</p></div>
+<div class="card"><h3>Unlimited Targets &amp; Keypad</h3><p>No 1,000 limit &mdash; tap the counter to type any target up to 100,000 (with smart rest pauses).</p></div>
 <div class="card"><h3>Slow-Internet Auto-Wait</h3><p>Never stops when a page loads slowly. Pauses clicks, retries scroll gently, and resumes automatically.</p></div>
 <div class="card"><h3>Fast Burst &amp; Zero-Fling Scroll</h3><p>Atomic multi-stroke tapping for TikTok &amp; TikTok Lite with Profile Shield auto-back and clean full-page drags.</p></div>
 <div class="card"><h3>Auto Upload Queue</h3><p>Upload videos in sequence with editable pre-filled Title, Caption, 5 Viral Hashtags, and AI-content toggle.</p></div>
-<div class="card"><h3>Emergency Stop &amp; Screen-On</h3><p>Zero dots on screen, draggable floating panel, keep-screen-on, and instant Volume Down ×2 stop.</p></div>
 <div class="card"><h3>Phone-Bound Reset Restore</h3><p>Factory reset your phone? Enter your registered Phone Number to restore remaining days on the same phone model.</p></div>
 </div>
 
 <h2>Subscription Plans</h2>
 <div class="plans">
-<div class="plan"><div class="pn">7 Days</div><div class="ps">Starter Access</div><div class="pt">WhatsApp for Price</div></div>
-<div class="plan"><div class="pn">15 Days</div><div class="ps">Growth Access</div><div class="pt">WhatsApp for Price</div></div>
-<div class="plan pop"><div class="pn">30 Days</div><div class="ps">Most Popular</div><div class="pt">WhatsApp for Price</div></div>
-<div class="plan"><div class="pn">Lifetime</div><div class="ps">Single Phone</div><div class="pt">WhatsApp for Price</div></div>
+<div class="plan"><div class="pn">1 Day</div><div class="ps">Trial Access</div><div class="pt">FREE</div></div>
+<div class="plan"><div class="pn">7 Days</div><div class="ps">Starter Access</div><div class="pt">Rs. 250</div></div>
+<div class="plan"><div class="pn">15 Days</div><div class="ps">Growth Access</div><div class="pt">Rs. 450</div></div>
+<div class="plan pop"><div class="pn">30 Days</div><div class="ps">Most Popular</div><div class="pt">Rs. 800</div></div>
 </div>
 
 <h2>4-Step Activation &amp; Restore Guide</h2>
@@ -88,12 +106,12 @@ footer{text-align:center;font-size:12px;color:#64748B;margin-top:30px}footer a{c
 <div class="step"><div class="num">1</div><div><b>Auto Device &amp; Hardware ID:</b> Install and open <b>TapFlow Auto</b>. The app automatically generates your unique <b>Device ID</b> and <b>Hardware ID</b> (nothing to look up manually).</div></div>
 <div class="step"><div class="num">2</div><div><b>Enter Name &amp; Phone Number (Required):</b> Type your full <b>Name</b> and valid <b>Phone / WhatsApp Number</b> (at least 10 digits) and tap <b>Contact on WhatsApp (Get Key)</b>. Both fields are mandatory so your package stays safely bound for future restores.</div></div>
 <div class="step"><div class="num">3</div><div><b>Activate Smart Key &amp; Accessibility:</b> Paste your key in Step 3 and tap <b>Activate Key</b>. Then use the 1-tap <b>Open App Info</b> helper if Android 13+ asks for Restricted settings, and turn <b>Accessibility Service ON</b>.</div></div>
-<div class="step"><div class="num am">4</div><div><b>Mobile Reset? Restore Your Days:</b> Reinstall the app on the <b>same phone model</b>, scroll to <b>STEP 4 • MOBILE RESET? RESTORE</b>, enter your registered <b>Phone Number</b>, and tap <b>Restore My Days</b> with internet ON.</div></div>
+<div class="step"><div class="num am">4</div><div><b>Mobile Reset? Restore Your Days:</b> Reinstall the app on the <b>same phone model</b>, scroll to <b>STEP 4 &bull; MOBILE RESET? RESTORE</b>, enter your registered <b>Phone Number</b>, and tap <b>Restore My Days</b> with internet ON.</div></div>
 </div>
 
 <div class="restore-box">
 <h3>1-Active-Device Protection</h3>
-<p>Unlimited resets are supported on the <b>same phone model</b>. Different phone models are automatically rejected without harming your real license. Only 1 active install runs at a time — restoring on a new install locks the old one automatically.</p>
+<p>Unlimited resets are supported on the <b>same phone model</b>. Different phone models are automatically rejected without harming your real license. Only 1 active install runs at a time &mdash; restoring on a new install locks the old one automatically.</p>
 </div>
 
 <h2 id="how-to-use">How to Use (Video &amp; Activation Guide)</h2>
@@ -105,13 +123,24 @@ footer{text-align:center;font-size:12px;color:#64748B;margin-top:30px}footer a{c
 </div>
 
 <section id="download-section" class="hero" style="margin-top:26px;border-color:#10B981">
-<span class="badge">Ready to Install</span>
+<span class="badge">Ready to Install &bull; Version 1.7</span>
 <h2 style="margin:4px 0 8px;font-size:22px">Download TapFlow Auto</h2>
 <p class="sub">Official Android APK for TikTok &amp; TikTok Lite. Single-device key required after install.</p>
 <div class="row"><a class="btn dl" href="./TapFlowAuto.apk" download="TapFlowAuto.apk">Download TapFlow Auto APK</a><a class="btn wa" href="https://wa.me/923077887813?text=Hello%2C%20I%20want%20to%20subscribe%20to%20TapFlow%20Auto.%20Please%20share%20plan%20details.">Get Key on WhatsApp</a></div>
-<p class="note">Safe Direct Download • Support: +92 307 7887813</p>
+<p class="note">Safe Direct Download &bull; Support: +92 307 7887813</p>
 </section>
-<footer><p>TapFlow Auto • WhatsApp Support: <a href="https://wa.me/923077887813">+92 307 7887813</a></p></footer>
+<footer>
+<div class="foot-links">
+<a href="./index.html">Home / Download</a>
+<a href="./guide.html">Setup Guide</a>
+<a href="./updates.html">Updates</a>
+<a href="./about.html">About Us</a>
+<a href="./privacy.html">Privacy Policy</a>
+<a href="./terms.html">Terms</a>
+<a href="./contact.html">Contact</a>
+</div>
+<p>TapFlow Auto &bull; Owned by Muhammad Zubair &bull; WhatsApp Support: <a href="https://wa.me/923077887813">+92 307 7887813</a></p>
+</footer>
 </div>
 <script>
 (function(){
