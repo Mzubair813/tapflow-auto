@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0F19">
+<meta name="mobile-web-app-capable" content="yes">
+
+<title>TapFlow Auto — Owner Admin Panel</title>
+<style>
+:root{--bg:#0B0F19;--sf:#131A2B;--bd:#1E293B;--tx:#F8FAFC;--mt:#94A3B8;--em:#10B981;--rd:#EF4444;--am:#FBBF24;--wa:#16A34A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);padding:14px 12px 48px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tag{font-size:11px;color:#34D399;background:#0C241E;border:1px solid rgba(16,185,129,.4);padding:3px 9px;border-radius:999px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+input{width:100%;padding:12px 13px;border-radius:12px;border:1px solid #334155;background:#0F172A;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:var(--em)}
+.btn{border:none;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.b-em{background:var(--em);color:#052E16}.b-rd{background:#3B1219;color:#FCA5A5;border:1px solid #7F1D1D}.b-wa{background:var(--wa);color:#fff}.b-dk{background:#1E293B;color:#E2E8F0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.st{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 6px;text-align:center}
+.st b{display:block;font-size:18px}.st span{font-size:11px;color:var(--mt)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.tab{background:#1E293B;color:#CBD5E1;border:1px solid transparent;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
+.tab.active{background:#0C241E;color:#34D399;border-color:var(--em)}
+.cust{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-bottom:10px}
+.cust.expiring{border-color:var(--am);background:#1A160B}
+.cust.locked{border-color:#7F1D1D;background:#1A1014}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.nm{font-size:15px;font-weight:800}.ph{font-size:12.5px;color:#38BDF8;margin-top:2px}
+.pill{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.p-ok{background:#052E16;color:#34D399}.p-warn{background:#422006;color:#FBBF24}.p-rd{background:#450A0A;color:#FCA5A5}
+.meta{font-size:12px;color:var(--mt);margin:7px 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0C241E;border:1px solid var(--em);color:#D1FAE5;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:99}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>TapFlow Admin <span class="tag">Owner Panel</span></h1>
+
+<div id="loginBox" class="card">
+<p style="font-size:13px;color:var(--mt);margin-bottom:10px">Owner Admin PIN darj karein:</p>
+<input id="pinInput" type="password" placeholder="Enter Admin PIN">
+<button class="btn b-em" style="width:100%;margin-top:10px;padding:12px" onclick="login()">Open Dashboard</button>
+<p id="loginErr" style="color:#FCA5A5;font-size:12.5px;margin-top:8px"></p>
+</div>
+
+<div id="appBox" class="hide">
+<div class="stats">
+<div class="st"><b id="sTotal">0</b><span>Total</span></div>
+<div class="st"><b id="sActive" style="color:#34D399">0</b><span>Active</span></div>
+<div class="st"><b id="sExp" style="color:#FBBF24">0</b><span>1 Day Left</span></div>
+<div class="st"><b id="sLock" style="color:#FCA5A5">0</b><span>Locked</span></div>
+</div>
+
+<div class="card" style="padding:10px">
+<div style="display:flex;gap:8px">
+<input id="q" type="search" placeholder="Search name ya phone number..." oninput="render()">
+<button class="btn b-dk" onclick="loadData()">↻</button>
+</div>
+<div class="tabs">
+<button class="tab active" onclick="setTab('all',this)">All</button>
+<button class="tab" onclick="setTab('expiring',this)">⚠ 1 Day Left</button>
+<button class="tab" onclick="setTab('expired',this)">Expired</button>
+<button class="tab" onclick="setTab('locked',this)">Locked</button>
+</div>
+</div>
+
+<div id="list"></div>
+</div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbxVx5VEnhiHlpGCb2XxYg5qppG2DYICy23RjmRjWGgVkh7f1PDCjrXhwYgGu6fMqLpq/exec";
+let PIN = localStorage.getItem('tf_admin_pin') || '';
+let ITEMS = [];
+let TAB = 'all';
+
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800);}
+
+async function post(payload){
+  const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)});
+  return r.json();
+}
+
+async function login(){
+  PIN = document.getElementById('pinInput').value.trim();
+  const ok = await loadData();
+  if(ok){ localStorage.setItem('tf_admin_pin', PIN); document.getElementById('loginBox').classList.add('hide'); document.getElementById('appBox').classList.remove('hide'); }
+  else { document.getElementById('loginErr').textContent = 'Galat PIN ya internet issue.'; }
+}
+
+async function loadData(){
+  try{
+    const d = await post({action:'admin_list', pin:PIN});
+    if(!d.ok){ showToast(d.error || 'Error'); return false; }
+    ITEMS = d.items || [];
+    document.getElementById('sTotal').textContent = d.stats.total;
+    document.getElementById('sActive').textContent = d.stats.active;
+    document.getElementById('sExp').textContent = d.stats.expiring;
+    document.getElementById('sLock').textContent = d.stats.locked;
+    render();
+    return true;
+  }catch(e){ showToast('Load failed'); return false; }
+}
+
+function setTab(t, el){
+  TAB = t;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+async function doAct(action, phone, days){
+  const d = await post({action:action, pin:PIN, phone:phone, days:days||0});
+  showToast(d.message || d.error || 'Done');
+  if(d.ok) loadData();
+}
+
+function render(){
+  const q = (document.getElementById('q').value || '').toLowerCase().trim();
+  const box = document.getElementById('list');
+  const filtered = ITEMS.filter(x=>{
+    if(TAB !== 'all' && x.status !== TAB) return false;
+    if(q && !(x.name.toLowerCase().includes(q) || x.phone.includes(q))) return false;
+    return true;
+  });
+  if(!filtered.length){ box.innerHTML = '<div class="card" style="text-align:center;color:#94A3B8">Koi customer nahi mila.</div>'; return; }
+  box.innerHTML = filtered.map(x=>{
+    const cls = x.status==='locked'?'locked':(x.status==='expiring'?'expiring':'');
+    const pill = x.status==='locked'?'<span class="pill p-rd">LOCKED</span>':
+      (x.status==='expired'?'<span class="pill p-rd">EXPIRED</span>':
+      (x.status==='expiring'?('<span class="pill p-warn">'+(x.daysLeft===0?'TODAY':'1 DAY LEFT')+'</span>'):
+      ('<span class="pill p-ok">'+ (x.daysLeft===9999?'LIFETIME':x.daysLeft+'d left') +'</span>')));
+    const msg = encodeURIComponent('Assalam-o-Alaikum ' + x.name + '! Aapka TapFlow Auto package ' + (x.daysLeft<=0?'khatam ho chuka hai':'kal (' + x.expiryText + ') khatam hone wala hai') + '. Renew karne ke liye reply karein (7 Days Rs.250 • 15 Days Rs.450 • 30 Days Rs.800).');
+    const waUrl = 'https://wa.me/' + x.phone.replace(/[^\d]/g,'') + '?text=' + msg;
+    const lockBtn = x.locked
+      ? '<button class="btn b-em" onclick="doAct(\'admin_unlock\',\''+x.phone+'\')">🔓 Unlock</button>'
+      : '<button class="btn b-rd" onclick="doAct(\'admin_lock\',\''+x.phone+'\')">🔒 Lock</button>';
+    return '<div class="cust '+cls+'">'
+      + '<div class="top"><div><div class="nm">'+x.name+'</div><div class="ph">+'+x.phone+'</div></div>'+pill+'</div>'
+      + '<div class="meta">Expiry: <b>'+x.expiryText+'</b> • Device: '+x.deviceId+' • Resets: '+x.resets+'</div>'
+      + '<div class="acts">'
+      + lockBtn
+      + '<button class="btn b-dk" onclick="doAct(\'admin_extend\',\''+x.phone+'\',7)">+7d</button>'
+      + '<button class="btn b-dk" onclick="doAct(\'admin_extend\',\''+x.phone+'\',15)">+15d</button>'
+      + '<button class="btn b-dk" onclick="doAct(\'admin_extend\',\''+x.phone+'\',30)">+30d</button>'
+      + '<a class="btn b-wa" target="_blank" href="'+waUrl+'">📲 Remind</a>'
+      + '</div></div>';
+  }).join('');
+}
+
+if(PIN){
+  document.getElementById('pinInput').value = PIN;
+  login();
+}
+</script>
+</body>
+</html>
