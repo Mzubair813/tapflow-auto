@@ -1,6 +1,6 @@
 {
-  "versionCode": 58,
-  "versionName": "1.7",
+  "versionCode": 65,
+  "versionName": "2.4",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "TapFlow Auto 1.7: Full Android 7+ support (including TikTok Lite Follow & Unfollow on Android 7-10), plus floating panel overlay and Like-by-Profile fixes."
+  "notes": "TapFlow Auto 2.4: Restored full ultra-fast Follow speed (~35% faster per page than 2.3) with all 8-9 buttons per page, while keeping 100% of the 2.3 Auto-Back & TikTok Lite Upload fixes intact."
 }
