@@ -1,6 +1,6 @@
 {
-  "versionCode": 65,
-  "versionName": "2.4",
+  "versionCode": 68,
+  "versionName": "2.7",
   "apkUrl": "https://mzubair813.github.io/tapflow-auto/TapFlowAuto.apk",
-  "notes": "TapFlow Auto 2.4: Restored full ultra-fast Follow speed (~35% faster per page than 2.3) with all 8-9 buttons per page, while keeping 100% of the 2.3 Auto-Back & TikTok Lite Upload fixes intact."
+  "notes": "TapFlow Auto 2.7 (Build 68): New Mint Green + Fiery Orange-Rose theme, Ultra 3-button Mini-Burst (~242/min on TikTok Lite), Auto-Cooldown Wait with live timer, restored fast Unfollow on regular TikTok, and Like already-liked auto-skip."
 }
